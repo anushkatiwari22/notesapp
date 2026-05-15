@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <label for="name">Name</label>
+        <input type="text" name="name" id="name" value="<%=user.name%>"> 
+        <br><br>
+        <label for="email">Email</label>
+        <span><%= user.email %></span> 
+        <br><br>
+        <label for="bio">Bio</label>
+        <input type="text" name="bio" id="bio" value="<%=user.bio%>"> 
+        <br><br>
+        <button type="submit" onclick="updateid()">Update</button>
+</body>
+<script>
+    async function updateid() {
+        const name = document.getElementById("name").value;
+        const bio = document.getElementById("bio").value;
+
+        const response = await fetch("/profile/update", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({name, bio})
+        });
+
+        if(response.ok) {
+            window.location.reload();
+        }
+    }
+</script>
+</html>

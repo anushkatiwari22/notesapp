@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>welcome <%=user.name%></h1>
+    <button id="btn" onclick="logout()">Logout</button>
+    <button id="profilebtn" onclick="getprofile()">Profile id</button>
+    <button id="" onclick="addNotes()">Add notes</button>
+        <% notes.forEach((note)=>{ %>
+        <p><%= note.notes%></p>
+        <span> <%= note.name%></span>
+        <span> <%=note.createdAt%> </span>
+    <%})%>
+</body>
+<script>
+    async function logout() {
+        const response = await fetch("/logout");
+        if(response.ok) {
+            window.location.href = "/login";
+        }
+    }
+
+    async function getprofile(){
+        const userid = "<%=user.id%>"
+        console.log(`/profile/${userid}`);
+        
+        const response = await fetch(`/profile/${userid}`);
+        if(response.ok){
+            window.location.href = `/profile/${userid}`
+        }
+    }
+
+    async function addNotes(){
+        window.location.href = "/addnotes"
+    }
+</script>
+</html>

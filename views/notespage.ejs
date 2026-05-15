@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>write note here </h1>
+    <textarea name="" id="notearea"></textarea>
+    <button onclick="savenote()">Add Note</button>
+    <script>
+        async function savenote(){
+            const text = document.getElementById("notearea").value;
+            const response = await fetch("/addnotes" , {
+                method : "POST" , 
+             headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({text})               
+            });
+            if(response.ok){
+                // const dati = document.getElementById("notearea");
+                // dati.value = "";
+                window.location.href = "/home"
+            }
+        }
+    </script>
+</body>
+</html>
